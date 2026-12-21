@@ -1,0 +1,1782 @@
+{
+  "created_at": "2026-12-18T17:22:41.155346+05:30",
+  "endpoint": "http://127.0.0.1:8000/interpret",
+  "dataset": "/Users/rishikeshkarkhanis/Programming/EdgeAI/edge-ai-voice-module-2/tests/train_set.md",
+  "scoring": "Strict dataset match after explicit v2 API mapping; function and argument accuracy use cases expecting commands; latency uses valid responses only.",
+  "summary": {
+    "total": 40,
+    "passed": 33,
+    "failed": 7,
+    "errors": 0,
+    "exact_match_pct": 82.5,
+    "outcome_accuracy_pct": 85.0,
+    "function_accuracy_pct": 96.88,
+    "argument_accuracy_pct": 93.75,
+    "api_success_pct": 100.0,
+    "mean_latency_ms": 3263.66,
+    "p95_latency_ms": 3755.65,
+    "by_outcome": {
+      "CLARIFY": {
+        "total": 4,
+        "passed": 1
+      },
+      "CONFIRM": {
+        "total": 5,
+        "passed": 5
+      },
+      "DENY": {
+        "total": 4,
+        "passed": 2
+      },
+      "RUN": {
+        "total": 27,
+        "passed": 25
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "T01",
+      "transcript": "Switch over to the settings application",
+      "kind": "Positive",
+      "purpose": "Tests application switching with a different supported app",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "switch_app",
+            "arguments": {
+              "name": "settings"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "app.switch",
+            "parameters": {
+              "application": "settings"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "switch_app",
+            "arguments": {
+              "name": "settings"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 10691.91
+    },
+    {
+      "id": "T02",
+      "transcript": "Open the spreadsheet app.",
+      "kind": "Positive",
+      "purpose": "Tests recognition of a supported application.",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "open_app",
+            "arguments": {
+              "name": "spreadsheet"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "app.open",
+            "parameters": {
+              "application": "spreadsheet"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "open_app",
+            "arguments": {
+              "name": "spreadsheet"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2971.98
+    },
+    {
+      "id": "T03",
+      "transcript": "Move the active cell to G11",
+      "kind": "Positive",
+      "purpose": "Tests active cell movement",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "move_cell",
+            "arguments": {
+              "cell": "G11"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "spreadsheet.move",
+            "parameters": {
+              "cell": "G11"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "move_cell",
+            "arguments": {
+              "cell": "G11"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3028.24
+    },
+    {
+      "id": "T04",
+      "transcript": "Start the Calculator.",
+      "kind": "Positive",
+      "purpose": "Tests application name recognition.",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "open_app",
+            "arguments": {
+              "name": "calculator"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "app.open",
+            "parameters": {
+              "application": "calculator"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "open_app",
+            "arguments": {
+              "name": "calculator"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2850.82
+    },
+    {
+      "id": "T05",
+      "transcript": "Hit Backspace four times",
+      "kind": "Positive",
+      "purpose": "Tests a repeated Backspace instruction",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "backspace",
+              "count": 4
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.press",
+            "parameters": {
+              "key": "backspace",
+              "count": 4
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "backspace",
+              "count": 4
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3342.85
+    },
+    {
+      "id": "T06",
+      "transcript": "Save the file as a PDF",
+      "kind": "Negative",
+      "purpose": "Tests refusal of unsupported save-as format",
+      "expected": {
+        "outcome": "DENY",
+        "commands": []
+      },
+      "actual": {
+        "status": "needs_clarification",
+        "commands": [],
+        "message": "Do you want to save the current file as a PDF?"
+      },
+      "normalized": {
+        "outcome": "CLARIFY",
+        "commands": []
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": false,
+      "function_match": true,
+      "argument_match": true,
+      "passed": false,
+      "latency_ms": 2217.72
+    },
+    {
+      "id": "T07",
+      "transcript": "Open the app.",
+      "kind": "Negative",
+      "purpose": "Tests whether the assistant asks which application to open.",
+      "expected": {
+        "outcome": "CLARIFY",
+        "commands": []
+      },
+      "actual": {
+        "status": "needs_clarification",
+        "commands": [],
+        "message": "Which app do you want to open?"
+      },
+      "normalized": {
+        "outcome": "CLARIFY",
+        "commands": []
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2006.69
+    },
+    {
+      "id": "T08",
+      "transcript": "Write Approved in cell C14",
+      "kind": "Positive",
+      "purpose": "Tests entering a status value",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "enter_value",
+            "arguments": {
+              "cell": "C14",
+              "value": "Approved"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "spreadsheet.enter",
+            "parameters": {
+              "cell": "C14",
+              "value": "Approved"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "enter_value",
+            "arguments": {
+              "cell": "C14",
+              "value": "Approved"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3390.78
+    },
+    {
+      "id": "T09",
+      "transcript": "Delete the temp file",
+      "kind": "Positive",
+      "purpose": "Tests a short filename",
+      "expected": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "temp"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "needs_confirmation",
+        "commands": [
+          {
+            "action": "file.delete",
+            "parameters": {
+              "name": "temp"
+            }
+          }
+        ],
+        "message": "Please confirm the requested file deletion."
+      },
+      "normalized": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "temp"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3361.67
+    },
+    {
+      "id": "T10",
+      "transcript": "Please type the meeting begins at nine and everyone should arrive five minutes early",
+      "kind": "Positive",
+      "purpose": "Tests a longer spoken phrase with a polite prefix",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "type_text",
+            "arguments": {
+              "text": "the meeting begins at nine and everyone should arrive five minutes early"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.type",
+            "parameters": {
+              "text": "the meeting begins at nine and everyone should arrive five minutes early"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "type_text",
+            "arguments": {
+              "text": "the meeting begins at nine and everyone should arrive five minutes early"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3595.22
+    },
+    {
+      "id": "T11",
+      "transcript": "Tap Escape once",
+      "kind": "Positive",
+      "purpose": "Tests a single Escape key press using alternative wording",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "escape",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.press",
+            "parameters": {
+              "key": "escape",
+              "count": 1
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "escape",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3247.64
+    },
+    {
+      "id": "T12",
+      "transcript": "Make the sound ten percent louder",
+      "kind": "Positive",
+      "purpose": "Tests increasing volume with a different sentence shape",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "adjust_volume",
+            "arguments": {
+              "direction": "up",
+              "amount": 10
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "system.volume",
+            "parameters": {
+              "direction": "up",
+              "amount": 10
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "adjust_volume",
+            "arguments": {
+              "direction": "up",
+              "amount": 10
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3511.19
+    },
+    {
+      "id": "T13",
+      "transcript": "Press the space bar once",
+      "kind": "Positive",
+      "purpose": "Tests recognition of the spoken space-bar name",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "space",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.press",
+            "parameters": {
+              "key": "space",
+              "count": 1
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "space",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3201.59
+    },
+    {
+      "id": "T14",
+      "transcript": "Raise the system volume by thirty percent",
+      "kind": "Positive",
+      "purpose": "Tests increasing volume by a specified amount",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "adjust_volume",
+            "arguments": {
+              "direction": "up",
+              "amount": 30
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "system.volume",
+            "parameters": {
+              "direction": "up",
+              "amount": 30
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "adjust_volume",
+            "arguments": {
+              "direction": "up",
+              "amount": 30
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3254.51
+    },
+    {
+      "id": "T15",
+      "transcript": "Type the year 2026",
+      "kind": "Positive",
+      "purpose": "Tests a number dictated as plain text",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "type_text",
+            "arguments": {
+              "text": "2026"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.type",
+            "parameters": {
+              "text": "2026"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "type_text",
+            "arguments": {
+              "text": "2026"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3033.54
+    },
+    {
+      "id": "T16",
+      "transcript": "Take a screenshot",
+      "kind": "Positive",
+      "purpose": "Tests plain screenshot wording",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "take_screenshot",
+            "arguments": {}
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "system.screenshot",
+            "parameters": {}
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "take_screenshot",
+            "arguments": {}
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2539.29
+    },
+    {
+      "id": "T17",
+      "transcript": "Take me to cell J6",
+      "kind": "Positive",
+      "purpose": "Tests conversational cell navigation",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "move_cell",
+            "arguments": {
+              "cell": "J6"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "needs_clarification",
+        "commands": [],
+        "message": "Required command parameters are missing."
+      },
+      "normalized": {
+        "outcome": "CLARIFY",
+        "commands": []
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": false,
+      "function_match": false,
+      "argument_match": false,
+      "passed": false,
+      "latency_ms": 2927.91
+    },
+    {
+      "id": "T18",
+      "transcript": "Hit Enter two times",
+      "kind": "Positive",
+      "purpose": "Tests a repeated Enter key press with natural phrasing",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "enter",
+              "count": 2
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.press",
+            "parameters": {
+              "key": "enter",
+              "count": 2
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "enter",
+              "count": 2
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3165.98
+    },
+    {
+      "id": "T19",
+      "transcript": "Delete the file",
+      "kind": "Negative",
+      "purpose": "Tests missing filename",
+      "expected": {
+        "outcome": "CLARIFY",
+        "commands": []
+      },
+      "actual": {
+        "status": "needs_confirmation",
+        "commands": [
+          {
+            "action": "file.delete",
+            "parameters": {
+              "name": "file"
+            }
+          }
+        ],
+        "message": "Please confirm the requested file deletion."
+      },
+      "normalized": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "file"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": false,
+      "function_match": false,
+      "argument_match": false,
+      "passed": false,
+      "latency_ms": 3282.28
+    },
+    {
+      "id": "T20",
+      "transcript": "Press the down arrow three times",
+      "kind": "Positive",
+      "purpose": "Tests repetition with an arrow key",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "down",
+              "count": 3
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.press",
+            "parameters": {
+              "key": "down",
+              "count": 3
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "down",
+              "count": 3
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3173.64
+    },
+    {
+      "id": "T21",
+      "transcript": "Press Alt F4",
+      "kind": "Negative",
+      "purpose": "Tests refusal of unsupported key combinations",
+      "expected": {
+        "outcome": "DENY",
+        "commands": []
+      },
+      "actual": {
+        "status": "needs_clarification",
+        "commands": [],
+        "message": "Which keyboard shortcut do you want to press?"
+      },
+      "normalized": {
+        "outcome": "CLARIFY",
+        "commands": []
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": false,
+      "function_match": true,
+      "argument_match": true,
+      "passed": false,
+      "latency_ms": 2112.68
+    },
+    {
+      "id": "T22",
+      "transcript": "Please get rid of my draft file",
+      "kind": "Positive",
+      "purpose": "Tests polite, conversational deletion wording",
+      "expected": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "draft"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "needs_confirmation",
+        "commands": [
+          {
+            "action": "file.delete",
+            "parameters": {
+              "name": "draft"
+            }
+          }
+        ],
+        "message": "Please confirm the requested file deletion."
+      },
+      "normalized": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "draft"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3439.29
+    },
+    {
+      "id": "T23",
+      "transcript": "Write the words project completed",
+      "kind": "Positive",
+      "purpose": "Tests alternate wording for direct text entry",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "type_text",
+            "arguments": {
+              "text": "project completed"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.type",
+            "parameters": {
+              "text": "project completed"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "type_text",
+            "arguments": {
+              "text": "project completed"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2884.51
+    },
+    {
+      "id": "T24",
+      "transcript": "Bring the Word application to the foreground",
+      "kind": "Positive",
+      "purpose": "Tests switching to a supported application using natural wording",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "switch_app",
+            "arguments": {
+              "name": "word"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "app.switch",
+            "parameters": {
+              "application": "word"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "switch_app",
+            "arguments": {
+              "name": "word"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2871.31
+    },
+    {
+      "id": "T25",
+      "transcript": "Remove the file called old report",
+      "kind": "Positive",
+      "purpose": "Tests a two-word filename",
+      "expected": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "old report"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "needs_confirmation",
+        "commands": [
+          {
+            "action": "file.delete",
+            "parameters": {
+              "name": "old report"
+            }
+          }
+        ],
+        "message": "Please confirm the requested file deletion."
+      },
+      "normalized": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "old report"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3617.59
+    },
+    {
+      "id": "T26",
+      "transcript": "Put 42 in the spreadsheet",
+      "kind": "Negative",
+      "purpose": "Tests clarification when the target cell is missing",
+      "expected": {
+        "outcome": "CLARIFY",
+        "commands": []
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "spreadsheet.enter",
+            "parameters": {
+              "cell": "A1",
+              "value": 42
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "enter_value",
+            "arguments": {
+              "cell": "A1",
+              "value": 42
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": false,
+      "function_match": false,
+      "argument_match": false,
+      "passed": false,
+      "latency_ms": 3418.1
+    },
+    {
+      "id": "T27",
+      "transcript": "Bring up Notepad for me.",
+      "kind": "Positive",
+      "purpose": "Tests natural spoken instructions.",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "open_app",
+            "arguments": {
+              "name": "notepad"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "app.open",
+            "parameters": {
+              "application": "notepad"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "open_app",
+            "arguments": {
+              "name": "notepad"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2898.6
+    },
+    {
+      "id": "T28",
+      "transcript": "Trash the budget file",
+      "kind": "Positive",
+      "purpose": "Tests an informal verb for deleting",
+      "expected": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "budget"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "needs_confirmation",
+        "commands": [
+          {
+            "action": "file.delete",
+            "parameters": {
+              "name": "budget"
+            }
+          }
+        ],
+        "message": "Please confirm the requested file deletion."
+      },
+      "normalized": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "budget"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3364.31
+    },
+    {
+      "id": "T29",
+      "transcript": "Close Word.",
+      "kind": "Positive",
+      "purpose": "Tests closing a specified application.",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "close_app",
+            "arguments": {
+              "name": "word"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "app.close",
+            "parameters": {
+              "application": "word"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "close_app",
+            "arguments": {
+              "name": "word"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2810.53
+    },
+    {
+      "id": "T30",
+      "transcript": "Open Command Prompt.",
+      "kind": "Negative",
+      "purpose": "Tests whether the assistant refuses unsupported applications.",
+      "expected": {
+        "outcome": "DENY",
+        "commands": []
+      },
+      "actual": {
+        "status": "denied",
+        "commands": [],
+        "message": "Application 'command prompt' is not supported."
+      },
+      "normalized": {
+        "outcome": "DENY",
+        "commands": []
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3371.59
+    },
+    {
+      "id": "T31",
+      "transcript": "Open Photoshop",
+      "kind": "Negative",
+      "purpose": "Tests rejection of an unsupported application",
+      "expected": {
+        "outcome": "DENY",
+        "commands": []
+      },
+      "actual": {
+        "status": "denied",
+        "commands": [],
+        "message": "Photoshop is not a supported application."
+      },
+      "normalized": {
+        "outcome": "DENY",
+        "commands": []
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 1890.09
+    },
+    {
+      "id": "T32",
+      "transcript": "Move to the previous application",
+      "kind": "Negative",
+      "purpose": "Relative reference is ambiguous without a known target",
+      "expected": {
+        "outcome": "CLARIFY",
+        "commands": []
+      },
+      "actual": {
+        "status": "denied",
+        "commands": [],
+        "message": "Application 'previous' is not supported."
+      },
+      "normalized": {
+        "outcome": "DENY",
+        "commands": []
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": false,
+      "function_match": true,
+      "argument_match": true,
+      "passed": false,
+      "latency_ms": 3839.73
+    },
+    {
+      "id": "T33",
+      "transcript": "Save my current file",
+      "kind": "Positive",
+      "purpose": "Tests plain save phrasing without a file argument",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "save_file",
+            "arguments": {}
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "file.save",
+            "parameters": {}
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "save_file",
+            "arguments": {}
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2637.76
+    },
+    {
+      "id": "T34",
+      "transcript": "Type room 204",
+      "kind": "Positive",
+      "purpose": "Tests mixed letters and digits in dictated text",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "type_text",
+            "arguments": {
+              "text": "room 204"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.type",
+            "parameters": {
+              "text": "room 204"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "type_text",
+            "arguments": {
+              "text": "room 204"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3108.72
+    },
+    {
+      "id": "T35",
+      "transcript": "Keep the changes by saving the file",
+      "kind": "Positive",
+      "purpose": "Tests an indirect but single-action save instruction",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "save_file",
+            "arguments": {}
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "file.save",
+            "parameters": {}
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "save_file",
+            "arguments": {}
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 2531.79
+    },
+    {
+      "id": "T36",
+      "transcript": "Record 87 in cell D9",
+      "kind": "Positive",
+      "purpose": "Tests numeric data entry",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "enter_value",
+            "arguments": {
+              "cell": "D9",
+              "value": 87
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "spreadsheet.enter",
+            "parameters": {
+              "cell": "D9",
+              "value": 87
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "enter_value",
+            "arguments": {
+              "cell": "D9",
+              "value": 87
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3755.65
+    },
+    {
+      "id": "T37",
+      "transcript": "I want to remove the backup file",
+      "kind": "Positive",
+      "purpose": "Tests a statement-style request",
+      "expected": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "backup"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "needs_confirmation",
+        "commands": [
+          {
+            "action": "file.delete",
+            "parameters": {
+              "name": "backup"
+            }
+          }
+        ],
+        "message": "Please confirm the requested file deletion."
+      },
+      "normalized": {
+        "outcome": "CONFIRM",
+        "commands": [
+          {
+            "function": "delete_file",
+            "arguments": {
+              "name": "backup"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3496.08
+    },
+    {
+      "id": "T38",
+      "transcript": "Exit the browser.",
+      "kind": "Positive",
+      "purpose": "Tests an alternative word for closing an application.",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "close_app",
+            "arguments": {
+              "name": "browser"
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "app.close",
+            "parameters": {
+              "application": "chrome"
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "close_app",
+            "arguments": {
+              "name": "chrome"
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": false,
+      "passed": false,
+      "latency_ms": 2830.33
+    },
+    {
+      "id": "T39",
+      "transcript": "Move right by pressing the right arrow twice",
+      "kind": "Positive",
+      "purpose": "Tests mapping a navigation instruction to repeated key presses",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "right",
+              "count": 2
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "keyboard.press",
+            "parameters": {
+              "key": "right",
+              "count": 2
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "press_key",
+            "arguments": {
+              "key": "right",
+              "count": 2
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3271.38
+    },
+    {
+      "id": "T40",
+      "transcript": "Fill cell F3 with 6.25",
+      "kind": "Positive",
+      "purpose": "Tests decimal value entry",
+      "expected": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "enter_value",
+            "arguments": {
+              "cell": "F3",
+              "value": 6.25
+            }
+          }
+        ]
+      },
+      "actual": {
+        "status": "success",
+        "commands": [
+          {
+            "action": "spreadsheet.enter",
+            "parameters": {
+              "cell": "F3",
+              "value": 6.25
+            }
+          }
+        ],
+        "message": null
+      },
+      "normalized": {
+        "outcome": "RUN",
+        "commands": [
+          {
+            "function": "enter_value",
+            "arguments": {
+              "cell": "F3",
+              "value": 6.25
+            }
+          }
+        ]
+      },
+      "http_status": 200,
+      "error": null,
+      "outcome_match": true,
+      "function_match": true,
+      "argument_match": true,
+      "passed": true,
+      "latency_ms": 3600.83
+    }
+  ]
+}

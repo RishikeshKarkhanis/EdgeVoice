@@ -1,29 +1,25 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
 # Virtual environments
 venv/
 .venv/
 
-# Python cache
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
-# Model weights
+# AI models
 models/
 *.gguf
 *.safetensors
+
+# Runtime files
+logs/
+*.log
+*.tmp
 
 # Environment variables
 .env
 !.env.example
 
-# OS files
+# Operating system
 .DS_Store
 Thumbs.db
-
-# Logs and temporary files
-*.log
-*.tmp
-
-# Source archives
-*.zip
-logs/

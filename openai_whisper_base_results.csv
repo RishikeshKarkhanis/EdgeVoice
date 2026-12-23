@@ -1,0 +1,31 @@
+﻿audio,reference,prediction,WER_percent
+001.m4a,Switch over to the settings application,Switch over to the settings application.,0.0
+002.m4a, Open the spreadsheet app.,Open the Spreadsheet app.,0.0
+003.m4a, Move the active cell to G11,Move the active cell to G11.,0.0
+004.m4a,Start the Calculator.,Start the calculator.,0.0
+005.m4a, Hit Backspace four times,Hit Backspace 4 times.,25.0
+006.m4a,Save the file as a PDF,Save the file as a PDF.,0.0
+007.m4a,Open the app.,Open the app.,0.0
+008.m4a, Write Approved in cell C14,Right approved in cell C14.,20.0
+009.m4a,Delete the temp file,Delete the temp file.,0.0
+010.m4a,Please type the meeting begins at nine and everyone should arrive five minutes early,Please type the meeting begins at 9 and everyone should arrive 5 minutes early.,14.29
+011.m4a,Tap Escape once,"Dave, Escape, Runs.",66.67
+012.m4a,Make the sound ten percent louder,Make the sound 10% louder.,33.33
+013.m4a,Press the space bar once,Press the space bar once.,0.0
+014.m4a,Raise the system volume by thirty percent,Raise the system volume by 30%.,28.57
+015.m4a,Type the year 2026,Type the year 2026.,0.0
+016.m4a,Take a screenshot,Take a screenshot.,0.0
+017.m4a,Take me to cell J6,Techmate to sell J6.,60.0
+018.m4a,Hit Enter two times,Hit enter 2 times.,25.0
+019.m4a,Delete the file,Delete the file.,0.0
+020.m4a,Press the down arrow three times,Press the down arrow 3 times.,16.67
+021.m4a,Press Alt F4,Press Alt F4.,0.0
+022.m4a,Please get rid of my draft file,Please get rid of my draft file.,0.0
+023.m4a,Write the words project completed,Write the words project completed.,0.0
+024.m4a,Bring the Word application to the foreground,Bring the word application to the foreground.,0.0
+025.m4a,Remove the file called old report,Remove the file called all the report.,33.33
+026.m4a,Put 42 in the spreadsheet,Put 42 in the spreadsheet.,0.0
+027.m4a,Bring up Notepad for me.,Bring up the notepad for me.,20.0
+028.m4a,Trash the budget file,Trash the budget file.,0.0
+029.m4a,Close Word.,Close world.,50.0
+030.m4a,Open Command Prompt.,Open command prompt.,0.0

@@ -1,0 +1,41 @@
+﻿audio,reference,prediction,WER_percent
+001.m4a,Switch over to the settings application,switch over to the settings application,0.0
+002.m4a, Open the spreadsheet app.,open the spreadsheet app,0.0
+003.m4a, Move the active cell to G11,move the active cell to g11,0.0
+004.m4a,Start the Calculator.,start the calculator,0.0
+005.m4a, Hit Backspace four times,hit backspace 4 times,25.0
+006.m4a,Save the file as a PDF,save the file as a pdf,0.0
+007.m4a,Open the app.,open the app,0.0
+008.m4a, Write Approved in cell C14,write approved in cell c14,0.0
+009.m4a,Delete the temp file,delete the temp file,0.0
+010.m4a,Please type the meeting begins at nine and everyone should arrive five minutes early,Please type the meeting begins at 9 and everyone should arrive 5 minutes early,14.29
+011.m4a,Tap Escape once,tape escape once,33.33
+012.m4a,Make the sound ten percent louder,Make the sound 10% louder,33.33
+013.m4a,Press the space bar once,press the space bar once,0.0
+014.m4a,Raise the system volume by thirty percent,Raise the system volume by 30%,28.57
+015.m4a,Type the year 2026,type the year 2026,0.0
+016.m4a,Take a screenshot,Take a screenshot,0.0
+017.m4a,Take me to cell J6,tag me to cell j6,20.0
+018.m4a,Hit Enter two times,hit enter 2 times,25.0
+019.m4a,Delete the file,delete the file,0.0
+020.m4a,Press the down arrow three times,press the down arrow 3 times,16.67
+021.m4a,Press Alt F4,press alt f4,0.0
+022.m4a,Please get rid of my draft file,Please get rid of my draft file,0.0
+023.m4a,Write the words project completed,write the words project completed,0.0
+024.m4a,Bring the Word application to the foreground,Bring the word application to the foreground,0.0
+025.m4a,Remove the file called old report,remove the file called old report,0.0
+026.m4a,Put 42 in the spreadsheet,put 42 in the spreadsheet,0.0
+027.m4a,Bring up Notepad for me.,bring up the notepad for me,20.0
+028.m4a,Trash the budget file,trash the budget file,0.0
+029.m4a,Close Word.,close word,0.0
+030.m4a,Open Command Prompt.,open command prompt,0.0
+031.m4a,Open Photoshop,open photoshop,0.0
+032.m4a,Move to the previous application,move to the previous application,0.0
+033.m4a,Save my current file,save my current file,0.0
+034.m4a,Type room 204,type room 204,0.0
+035.m4a,Keep the changes by saving the file,keep the changes by saving the file,0.0
+036.m4a,Record 87 in cell D9,record 87 in cell d9,0.0
+037.m4a,I want to remove the backup file,i want to remove the backup file,0.0
+038.m4a,Exit the browser.,exit the browser,0.0
+039.m4a,Move right by pressing the right arrow twice,move right by pressing the right arrow twice,0.0
+040.m4a,Fill cell F3 with 6.25,fill cell f3 with 625,33.33

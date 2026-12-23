@@ -1,0 +1,32 @@
+﻿audio,reference,prediction,WER_percent,inference_time_seconds
+001.m4a,Switch over to the settings application,switch over to the settings application,0.0,3.496
+002.m4a, Open the spreadsheet app.,open the spreadsheet app,0.0,2.169
+003.m4a, Move the active cell to G11,move the active cell to g11,0.0,2.37
+004.m4a,Start the Calculator.,start the calculator,0.0,1.562
+005.m4a, Hit Backspace four times,hit backspace 4 times,25.0,2.159
+006.m4a,Save the file as a PDF,save the file as a pdf,0.0,2.556
+007.m4a,Open the app.,open the app,0.0,1.512
+008.m4a, Write Approved in cell C14,write approved in cell c14,0.0,2.211
+009.m4a,Delete the temp file,delete the temp file,0.0,1.683
+010.m4a,Please type the meeting begins at nine and everyone should arrive five minutes early,Please type the meeting begins at 9:00 and everyone should arrive 5 minutes early,21.43,4.42
+011.m4a,Tap Escape once,tab escape ones,66.67,1.637
+012.m4a,Make the sound ten percent louder,make the sound 10% louder,33.33,2.396
+013.m4a,Press the space bar once,press the space bar once,0.0,1.912
+014.m4a,Raise the system volume by thirty percent,raise the system volume by 30%,28.57,2.529
+015.m4a,Type the year 2026,type the year 2026,0.0,2.323
+016.m4a,Take a screenshot,take a screenshot,0.0,1.608
+017.m4a,Take me to cell J6,tag me to cell j6,20.0,1.974
+018.m4a,Hit Enter two times,hit enter two times,0.0,1.66
+019.m4a,Delete the file,delete the file,0.0,1.652
+020.m4a,Press the down arrow three times,press the down arrow three times,0.0,2.163
+021.m4a,Press Alt F4,press alt f4,0.0,1.707
+022.m4a,Please get rid of my draft file,please get trade of my draft file,14.29,2.287
+023.m4a,Write the words project completed,write the words project completed,0.0,1.915
+024.m4a,Bring the Word application to the foreground,bring the word application to the foreground,0.0,2.277
+025.m4a,Remove the file called old report,remove the file called oldreport,33.33,2.127
+026.m4a,Put 42 in the spreadsheet,put 42 in the spreadsheet,0.0,2.159
+027.m4a,Bring up Notepad for me.,bring up the notepad for me,20.0,2.176
+028.m4a,Trash the budget file,trash the budget file,0.0,1.7
+029.m4a,Close Word.,close word,0.0,1.359
+030.m4a,Open Command Prompt.,open command prompt,0.0,1.493
+031.m4a,kuch to h,कैसे वो भाई तुम लोग अपन लोग कल से college जाना जल्दी प्रिफर करेंगे,800.0,10.281

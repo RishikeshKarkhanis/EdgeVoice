@@ -1,0 +1,31 @@
+﻿audio,reference,prediction,WER_percent
+001.m4a,Switch over to the settings application,switch over to the settings application,0.0
+002.m4a, Open the spreadsheet app.,open the spreadsheet app,0.0
+003.m4a, Move the active cell to G11,move the active cell to g eleven,33.33
+004.m4a,Start the Calculator.,start the calculator,0.0
+005.m4a, Hit Backspace four times,hit the big space four times,75.0
+006.m4a,Save the file as a PDF,save the file as a pdf,0.0
+007.m4a,Open the app.,open the app,0.0
+008.m4a, Write Approved in cell C14,write approved in cell c fourteen,40.0
+009.m4a,Delete the temp file,delete that temp file,25.0
+010.m4a,Please type the meeting begins at nine and everyone should arrive five minutes early,please type the meeting begins at nine and everyone should arrive five minutes early,0.0
+011.m4a,Tap Escape once,tep escape once,33.33
+012.m4a,Make the sound ten percent louder,make the sound ten louder,16.67
+013.m4a,Press the space bar once,press the space bar ones,20.0
+014.m4a,Raise the system volume by thirty percent,raise the system volume by thirty percent,0.0
+015.m4a,Type the year 2026,time the year twenty six,75.0
+016.m4a,Take a screenshot,take a screenshot,0.0
+017.m4a,Take me to cell J6,tacme to sell j six,100.0
+018.m4a,Hit Enter two times,heightened the two times,50.0
+019.m4a,Delete the file,delete the file,0.0
+020.m4a,Press the down arrow three times,press the down arrow three times,0.0
+021.m4a,Press Alt F4,press alt f for,66.67
+022.m4a,Please get rid of my draft file,please get rid of my draft file,0.0
+023.m4a,Write the words project completed,write the words project completed,0.0
+024.m4a,Bring the Word application to the foreground,bring the word application to the foreground,0.0
+025.m4a,Remove the file called old report,remove the file called alder report,16.67
+026.m4a,Put 42 in the spreadsheet,put forty two in the spreadsheet,40.0
+027.m4a,Bring up Notepad for me.,bring up the not paid for me,60.0
+028.m4a,Trash the budget file,trash the budget five,25.0
+029.m4a,Close Word.,close word,0.0
+030.m4a,Open Command Prompt.,open command prompt,0.0

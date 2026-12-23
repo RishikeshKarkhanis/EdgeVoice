@@ -1,74 +1,60 @@
 import os
 
-# Configure environment before importing ML libraries
+# Configure environment before importing PyTorch
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 os.environ["PYTORCH_ENABLE_MPS_FALLBACK"] = "1"
 
 import torch
 
-from pathlib import Path
 from qwen_asr import Qwen3ASRModel
+
+from config import MODEL_PATH
 from transliterator import to_roman
 
-# ==========================================
-# CONFIGURATION
-# ==========================================
-
-ROOT = Path(__file__).resolve().parent
-
-MODEL_PATH = ROOT / "models" / "qwen3-asr-0.6b-hinglish"
+_model = None
 
 
-# ==========================================
-# DEVICE SELECTION
-# ==========================================
+def get_device():
 
-if torch.cuda.is_available():
+    if torch.cuda.is_available():
+        return "cuda:0", torch.float16
 
-    DEVICE = "cuda:0"
-    DTYPE = torch.float16
+    if torch.backends.mps.is_available():
+        return "mps", torch.float16
 
-elif torch.backends.mps.is_available():
-
-    DEVICE = "mps"
-    DTYPE = torch.float16
-
-else:
-
-    DEVICE = "cpu"
-    DTYPE = torch.float32
+    return "cpu", torch.float32
 
 
-# ==========================================
-# VERIFY LOCAL MODEL
-# ==========================================
+def load_model():
 
-if not (MODEL_PATH / "model.safetensors").is_file():
+    global _model
 
-    raise FileNotFoundError(f"Local model not found at: {MODEL_PATH}")
+    if _model is not None:
+        return _model
 
+    if not (MODEL_PATH / "model.safetensors").is_file():
+        raise FileNotFoundError(f"Local model not found at: {MODEL_PATH}")
 
-# ==========================================
-# LOAD OFFLINE MODEL
-# ==========================================
+    device, dtype = get_device()
 
-print("Loading offline Qwen3-ASR model...")
-print(f"Device: {DEVICE}")
-print(f"Precision: {DTYPE}")
+    print("Loading offline Qwen3-ASR model...")
+    print(f"Device: {device}")
+    print(f"Precision: {dtype}")
 
-model = Qwen3ASRModel.from_pretrained(str(MODEL_PATH), dtype=DTYPE, device_map=DEVICE)
+    _model = Qwen3ASRModel.from_pretrained(
+        str(MODEL_PATH), dtype=dtype, device_map=device
+    )
 
-print(f"Model loaded successfully on {DEVICE}")
+    print(f"Model loaded successfully on {device}")
 
-
-# ==========================================
-# TRANSCRIPTION
-# ==========================================
+    return _model
 
 
 @torch.inference_mode()
 def transcribe(audio_path):
+
+    model = load_model()
 
     result = model.transcribe(audio=str(audio_path), language=None)
 

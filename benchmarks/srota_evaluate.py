@@ -1,4 +1,3 @@
-
 import os
 import re
 import time
@@ -13,28 +12,25 @@ from qwen_asr import Qwen3ASRModel
 from langchain_core.runnables import RunnableLambda
 from jiwer import wer
 
-
-# ==========================================
-# CONFIGURATION
-# ==========================================
-
 MODEL_ID = "moorlee/qwen3-asr-0.6b-hinglish"
 
 ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = ROOT.parent
 
-AUDIO_DIR = ROOT / "dataset" /"audio"
-CSV_PATH = ROOT / "dataset" /"references.csv"
+MODEL_PATH = PROJECT_ROOT / "models" / "qwen3-asr-0.6b-hinglish"
 
-OUTPUT_PATH = ROOT / "srota_results.csv"
+AUDIO_DIR = ROOT / "dataset" / "audio"
+CSV_PATH = ROOT / "dataset" / "references.csv"
+
+RESULTS_DIR = ROOT / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+OUTPUT_PATH = RESULTS_DIR / "srota_results.csv"
 
 DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 
 if DEVICE == "cuda:0":
-    DTYPE = (
-        torch.bfloat16
-        if torch.cuda.is_bf16_supported()
-        else torch.float16
-    )
+    DTYPE = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
 else:
     DTYPE = torch.float32
 
@@ -42,6 +38,7 @@ else:
 # ==========================================
 # NORMALIZATION
 # ==========================================
+
 
 def normalize(text):
     text = str(text).lower()
@@ -59,11 +56,10 @@ print("================================")
 
 load_start = time.perf_counter()
 
-asr = Qwen3ASRModel.from_pretrained(
-    MODEL_ID,
-    dtype=DTYPE,
-    device_map=DEVICE
-)
+if not MODEL_PATH.exists():
+    raise FileNotFoundError(f"Local model not found: {MODEL_PATH}")
+
+asr = Qwen3ASRModel.from_pretrained(str(MODEL_PATH), dtype=DTYPE, device_map=DEVICE)
 
 if torch.cuda.is_available():
     torch.cuda.synchronize()
@@ -81,6 +77,7 @@ if torch.cuda.is_available():
 # AUDIO CONVERSION
 # ==========================================
 
+
 def prepare_audio(audio_path):
 
     suffix = audio_path.suffix.lower()
@@ -88,24 +85,14 @@ def prepare_audio(audio_path):
     if suffix == ".wav":
         return str(audio_path), None
 
-    temp = tempfile.NamedTemporaryFile(
-        suffix=".wav",
-        delete=False
-    )
+    temp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
     temp.close()
 
     subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-i", str(audio_path),
-            "-ac", "1",
-            "-ar", "16000",
-            temp.name
-        ],
+        ["ffmpeg", "-y", "-i", str(audio_path), "-ac", "1", "-ar", "16000", temp.name],
         check=True,
         stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE
+        stderr=subprocess.PIPE,
     )
 
     return temp.name, temp.name
@@ -115,6 +102,7 @@ def prepare_audio(audio_path):
 # LANGCHAIN TRANSCRIPTION
 # ==========================================
 
+
 def transcribe(data):
 
     audio_path = Path(data["audio_path"])
@@ -123,17 +111,11 @@ def transcribe(data):
 
     try:
 
-        result = asr.transcribe(
-            audio=wav_path,
-            language=None
-        )
+        result = asr.transcribe(audio=wav_path, language=None)
 
         prediction = result[0].text.strip()
 
-        return {
-            "audio_path": str(audio_path),
-            "prediction": prediction
-        }
+        return {"audio_path": str(audio_path), "prediction": prediction}
 
     finally:
 
@@ -153,9 +135,7 @@ df = pd.read_csv(CSV_PATH)
 required = {"audio_path", "reference"}
 
 if not required.issubset(df.columns):
-    raise ValueError(
-        "CSV must contain audio_path and reference columns"
-    )
+    raise ValueError("CSV must contain audio_path and reference columns")
 
 references = {
     Path(str(row.audio_path)).name: str(row.reference)
@@ -168,11 +148,9 @@ references = {
 # ==========================================
 
 audio_files = sorted(
-    p for p in AUDIO_DIR.iterdir()
-    if p.is_file()
-    and p.suffix.lower() in [
-        ".m4a", ".wav", ".mp3", ".flac"
-    ]
+    p
+    for p in AUDIO_DIR.iterdir()
+    if p.is_file() and p.suffix.lower() in [".m4a", ".wav", ".mp3", ".flac"]
 )
 
 print(f"\nFound {len(audio_files)} audio files.")
@@ -207,9 +185,7 @@ for index, audio in enumerate(audio_files, start=1):
 
         start = time.perf_counter()
 
-        output = srota_chain.invoke({
-            "audio_path": str(audio)
-        })
+        output = srota_chain.invoke({"audio_path": str(audio)})
 
         if torch.cuda.is_available():
             torch.cuda.synchronize()
@@ -224,23 +200,22 @@ for index, audio in enumerate(audio_files, start=1):
         ref_norm = normalize(reference)
         pred_norm = normalize(prediction)
 
-        sample_wer = wer(
-            ref_norm,
-            pred_norm
-        ) * 100
+        sample_wer = wer(ref_norm, pred_norm) * 100
 
         print("Reference :", reference)
         print("Prediction:", prediction)
         print(f"WER       : {sample_wer:.2f}%")
         print(f"Time      : {elapsed:.3f} seconds")
 
-        results.append({
-            "audio": audio.name,
-            "reference": reference,
-            "prediction": prediction,
-            "WER_percent": round(sample_wer, 2),
-            "inference_time_seconds": round(elapsed, 3)
-        })
+        results.append(
+            {
+                "audio": audio.name,
+                "reference": reference,
+                "prediction": prediction,
+                "WER_percent": round(sample_wer, 2),
+                "inference_time_seconds": round(elapsed, 3),
+            }
+        )
 
         all_refs.append(ref_norm)
         all_preds.append(pred_norm)
@@ -254,9 +229,7 @@ for index, audio in enumerate(audio_files, start=1):
 # ==========================================
 
 if not results:
-    raise RuntimeError(
-        "No recordings were successfully evaluated."
-    )
+    raise RuntimeError("No recordings were successfully evaluated.")
 
 total_processing_time = time.perf_counter() - total_start
 
@@ -264,11 +237,7 @@ overall_wer = wer(all_refs, all_preds) * 100
 
 average_time = sum(inference_times) / len(inference_times)
 
-pd.DataFrame(results).to_csv(
-    OUTPUT_PATH,
-    index=False,
-    encoding="utf-8-sig"
-)
+pd.DataFrame(results).to_csv(OUTPUT_PATH, index=False, encoding="utf-8-sig")
 
 print("\n================================")
 print("       SROTA EVALUATION")
@@ -288,7 +257,7 @@ print(f"Fastest recording: {min(inference_times):.3f} seconds")
 print(f"Slowest recording: {max(inference_times):.3f} seconds")
 
 if torch.cuda.is_available():
-    peak_memory = torch.cuda.max_memory_allocated() / (1024 ** 3)
+    peak_memory = torch.cuda.max_memory_allocated() / (1024**3)
     print(f"Peak GPU memory: {peak_memory:.2f} GB")
 
 print("\nResults saved:", OUTPUT_PATH)

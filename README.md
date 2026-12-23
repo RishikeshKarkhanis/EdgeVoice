@@ -1,75 +1,91 @@
-# Hinglish STT + LangChain + WER
+# EdgeAI — Module 1
 
-This project wraps a local Hugging Face Whisper Hinglish ASR pipeline in a LangChain `RunnableLambda`.
+Offline Automatic Speech Recognition (ASR) and pipeline orchestration module for the EdgeAI Voice Assistant.
 
-**Important:** LangChain is orchestration, not the speech recognition model. Whisper performs ASR. No LLM translation or transcript rewriting is performed.
+## Overview
 
-## Requirements
-- Python 3.10 or 3.11 recommended
-- FFmpeg installed and available on PATH for M4A decoding
-- Internet for first model download
-- NVIDIA GPU optional; CPU is supported
+Module 1 captures microphone input, detects speech, performs local speech recognition using Qwen3-ASR, and converts Devanagari transcripts into Roman Hindi.
 
-## Setup (Windows PowerShell)
+It communicates with Module 2 for command interpretation and Module 3 for system action execution.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
+## Features
 
-Install a PyTorch build suitable for your machine. For NVIDIA GPU, use the selector at https://pytorch.org/get-started/locally/.
+- Fully local speech recognition
+- English, Hindi and Hinglish speech support
+- Automatic speech and silence detection
+- Audio pre-roll buffering
+- Hindi-to-Roman transliteration
+- Apple Silicon MPS, NVIDIA CUDA and CPU support
+- REST API integration
+- Dry-run and live execution modes
+- Processing latency measurement
 
-Then:
+## Technology Stack
 
-```powershell
+- Python
+- PyTorch
+- Qwen3-ASR
+- SoundDevice
+- SoundFile
+- NumPy
+- Indic Transliteration
+- Requests
+
+## Installation
+
+Create and activate a virtual environment.
+
+```bash
+python -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Install FFmpeg if needed:
+Place the downloaded Qwen3-ASR model inside:
 
-```powershell
-winget install Gyan.FFmpeg
+```text
+models/qwen3-asr-0.6b-hinglish/
 ```
 
-Restart terminal and check:
+## Running the Assistant
 
-```powershell
-ffmpeg -version
+Ensure the Module 2 and Module 3 API servers are running.
+
+Dry-run mode:
+
+```bash
+python main.py
 ```
 
-## Hugging Face token
+Live execution mode:
 
-The model is public; token is optional. If you want to use yours:
-
-```powershell
-$env:HF_TOKEN="hf_your_token_here"
+```bash
+python main.py --live
 ```
 
-Do not hardcode or share your token.
+## API Integration
 
-## Dataset
+| Module | Endpoint |
+|---|---|
+| Module 2 | `http://127.0.0.1:8000/interpret` |
+| Module 3 | `http://127.0.0.1:8001/execute` |
 
-Place audio files, including `.m4a` files, in `dataset/audio/`.
+## Benchmarking
 
-Edit `dataset/references.csv`:
+The benchmarks directory contains Whisper and Qwen3-ASR evaluation scripts.
 
-```csv
-audio_path,reference
-dataset/audio/recording.m4a,Bhai kal mujhe college jaana hai
+```bash
+pip install -r benchmarks/requirements.txt
+python benchmarks/evaluate.py
+python benchmarks/srota_evaluate.py
 ```
 
-Use the actual spoken words in Roman Hinglish as the reference, not an English translation. Reference and prediction should follow the same spelling convention.
+Benchmarking requires the corresponding audio dataset and reference CSV. FFmpeg is required for converting non-WAV recordings.
 
-## Run
+## Security
 
-```powershell
-python evaluate.py
-```
+Dry-run mode is enabled by default. Live mode executes recognized system commands. API services should remain bound to localhost during development.
 
-First run downloads the model. Results are written to `predictions.csv`, with per-file WER and a corpus-level WER.
+## Project Status
 
-## WER
-
-WER = (substitutions + deletions + insertions) / number of reference words.
-
-The script lowercases and removes punctuation before scoring. WER is an error rate, not an accuracy percentage, and can exceed 100%.
+End-to-end voice recognition, command interpretation and system action execution have been demonstrated locally. Further performance optimization and cross-platform regression testing are ongoing.

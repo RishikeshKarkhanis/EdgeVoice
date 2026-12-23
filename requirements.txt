@@ -1,4 +1,4 @@
-# Core ML dependencies
+# Core ML
 torch
 transformers>=4.46.3
 accelerate
@@ -8,16 +8,13 @@ numpy
 # Speech recognition
 qwen-asr
 
-# Audio processing and microphone
+# Audio processing
 soundfile
-librosa
 sounddevice
+librosa
 
-# LangChain
-langchain-core
-
-# Benchmarking and evaluation
-jiwer>=3.0
-pandas
-
+# Transliteration
 indic-transliteration
+
+# API communication
+requests

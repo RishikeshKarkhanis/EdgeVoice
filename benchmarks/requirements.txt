@@ -1,0 +1,6 @@
+-r ../requirements.txt
+
+# Evaluation dependencies
+langchain-core
+jiwer>=3.0
+pandas

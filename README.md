@@ -1,4 +1,4 @@
-# EdgeAI — Offline Voice Assistant
+# EdgeVoice — Offline AI Voice Assistant
 
 A privacy-focused, multilingual voice assistant that executes
 desktop commands using locally running AI models.
@@ -145,7 +145,7 @@ Do not expose the desktop execution API to external networks.
 ## Project Structure
 
 ```text
-edge-ai-voice-assistant/
+EdgeVoice/
 ├── module-1/
 ├── module-2/
 ├── module-3/

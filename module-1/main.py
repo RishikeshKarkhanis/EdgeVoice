@@ -138,7 +138,7 @@ def main():
     dry_run = not args.live
 
     print("\n================================")
-    print("     EdgeAI Voice Assistant")
+    print("     EdgeVoice")
     print("================================")
 
     print(f"Mode: {'DRY RUN' if dry_run else 'LIVE'}")

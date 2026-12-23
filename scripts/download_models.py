@@ -55,7 +55,7 @@ def download_llm():
 
 def main():
     print("=" * 45)
-    print("        EdgeAI Model Installer")
+    print("        EdgeVoice Model Installer")
     print("=" * 45)
 
     download_asr()

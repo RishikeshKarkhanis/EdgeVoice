@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
 echo "======================================"
-echo "        EdgeAI Setup Installer"
+echo "        EdgeVoice Setup Installer"
 echo "======================================"
 
 if [[ "$(uname -s)" != "Darwin" ]]; then

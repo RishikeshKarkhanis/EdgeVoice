@@ -23,7 +23,7 @@ mkdir -p "$LOG_DIR"
 
 cleanup() {
     echo ""
-    echo "Shutting down EdgeAI..."
+    echo "Shutting down EdgeVoice..."
 
     for pid in "$MODULE3_PID" "$MODULE2_PID" "$LLAMA_PID"; do
         if [ -n "$pid" ]; then
@@ -33,7 +33,7 @@ cleanup() {
 
     wait 2>/dev/null || true
 
-    echo "EdgeAI stopped."
+    echo "EdgeVoice stopped."
 }
 
 trap cleanup EXIT
@@ -86,7 +86,7 @@ wait_for_server() {
 # -------------------------------
 
 echo "======================================"
-echo "       EdgeAI Voice Assistant"
+echo "       EdgeVoice"
 echo "======================================"
 
 command -v llama-server >/dev/null || {

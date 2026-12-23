@@ -2,7 +2,7 @@ from threading import Lock
 from fastapi import FastAPI
 from main import process_module2_response
 
-app = FastAPI(title="EdgeAI - Module 3")
+app = FastAPI(title="EdgeVoice - Module 3")
 
 execution_lock = Lock()
 

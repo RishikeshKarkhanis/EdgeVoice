@@ -9,6 +9,9 @@ import pyperclip
 from AppKit import NSWorkspace
 from response import Rejected
 
+from pathlib import Path
+from datetime import datetime
+
 APPS = {
     "chrome": "Google Chrome",
     "notepad": "TextEdit",
@@ -56,6 +59,21 @@ def _paste(text):
     pyperclip.copy(str(text))
     pyautogui.hotkey("command", "v")
     time.sleep(0.3)
+
+
+def screenshot():
+    directory = Path.home() / "Desktop" / "EdgeVoice Screenshots"
+    directory.mkdir(parents=True, exist_ok=True)
+
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f")
+    path = directory / f"Screenshot_{timestamp}.png"
+
+    _run(["screencapture", "-x", str(path)])
+
+    if not path.is_file() or path.stat().st_size == 0:
+        raise Rejected("failed", "Could not capture screenshot.")
+
+    return "Screenshot captured successfully.", {"path": str(path)}
 
 
 def open_app(name):

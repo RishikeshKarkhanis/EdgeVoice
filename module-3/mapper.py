@@ -23,6 +23,9 @@ def get_handler(action):
         "enter_value": executor.enter_value,
     }
 
+    if hasattr(executor, "screenshot"):
+        table["screenshot"] = executor.screenshot
+
     if action not in table:
         raise Rejected("denied", "Unsupported action.")
 

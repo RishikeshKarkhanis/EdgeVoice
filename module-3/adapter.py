@@ -7,6 +7,7 @@ ACTION_MAP = {
     "app.open": "open_app",
     "system.volume": "adjust_volume",
     "system.brightness": "brightness",
+    "system.screenshot": "screenshot",
     "keyboard.press": "press_key",
     "keyboard.type": "type_text",
     "spreadsheet.enter": "enter_value",

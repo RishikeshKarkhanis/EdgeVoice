@@ -60,6 +60,7 @@ ACTIONS = {
     "adjust_volume": {"direction": str, "amount": int},
     "brightness": {"direction": str, "amount": int},
     "enter_value": {"cell": str, "value": (str, int, float)},
+    "screenshot": {},
 }
 
 ALLOWED_KEYS = {

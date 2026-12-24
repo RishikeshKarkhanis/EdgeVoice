@@ -38,6 +38,7 @@ EXPECTED_PARAMETERS = {
     "file.delete": {"name"},
     "spreadsheet.move": {"cell"},
     "spreadsheet.enter": {"cell", "value"},
+    "browser.open": {"url"},
 }
 
 
@@ -170,5 +171,3 @@ def apply_policy(response: CommandResponse) -> CommandResponse:
         return response
 
     return CommandResponse(status="success", commands=response.commands, message=None)
-
-

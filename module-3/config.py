@@ -61,6 +61,8 @@ ACTIONS = {
     "brightness": {"direction": str, "amount": int},
     "enter_value": {"cell": str, "value": (str, int, float)},
     "screenshot": {},
+    "search_browser": {"query": str},
+    "open_website": {"url": str},
 }
 
 ALLOWED_KEYS = {

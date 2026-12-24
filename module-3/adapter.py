@@ -11,6 +11,8 @@ ACTION_MAP = {
     "keyboard.press": "press_key",
     "keyboard.type": "type_text",
     "spreadsheet.enter": "enter_value",
+    "browser.search": "search_browser",
+    "browser.open": "open_website",
 }
 
 

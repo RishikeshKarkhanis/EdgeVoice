@@ -23,8 +23,17 @@ def get_handler(action):
         "enter_value": executor.enter_value,
     }
 
+    # Screenshot
     if hasattr(executor, "screenshot"):
         table["screenshot"] = executor.screenshot
+
+    # Browser search
+    if hasattr(executor, "search_browser"):
+        table["search_browser"] = executor.search_browser
+
+    # Website navigation
+    if hasattr(executor, "open_website"):
+        table["open_website"] = executor.open_website
 
     if action not in table:
         raise Rejected("denied", "Unsupported action.")

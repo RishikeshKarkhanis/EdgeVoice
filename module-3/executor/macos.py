@@ -12,6 +12,8 @@ from response import Rejected
 from pathlib import Path
 from datetime import datetime
 
+from urllib.parse import urlencode, urlsplit
+
 APPS = {
     "chrome": "Google Chrome",
     "notepad": "TextEdit",
@@ -91,6 +93,37 @@ def open_app(name):
             return f"{app} opened successfully.", {}
 
     raise Rejected("failed", f"Could not confirm that {app} opened.")
+
+
+def search_browser(query):
+    url = "https://www.google.com/search?" + urlencode({"q": query})
+
+    _run(["open", "-a", "Google Chrome", url])
+
+    return f"Searching Google for {query}.", {"url": url}
+
+
+def open_website(url):
+    url = url.strip()
+
+    if "://" not in url:
+        url = "https://" + url
+
+    parsed = urlsplit(url)
+
+    if (
+        parsed.scheme not in ("http", "https")
+        or not parsed.hostname
+        or "." not in parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+        or any(c.isspace() for c in url)
+    ):
+        raise Rejected("denied", "Invalid website URL.")
+
+    _run(["open", "-a", "Google Chrome", url])
+
+    return f"Opening {parsed.hostname}.", {"url": url}
 
 
 def press_key(key, count=1):

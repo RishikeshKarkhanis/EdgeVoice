@@ -15,6 +15,7 @@ Action = Literal[
     "file.delete",
     "spreadsheet.move",
     "spreadsheet.enter",
+    "browser.open",
 ]
 
 Status = Literal["success", "needs_clarification", "needs_confirmation", "denied"]
@@ -50,5 +51,3 @@ class CommandResponse(BaseModel):
                 raise ValueError("Invalid non-executable response")
 
         return self
-
-

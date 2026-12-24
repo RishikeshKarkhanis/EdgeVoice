@@ -11,6 +11,7 @@ ACTIONS (action: parameters):
 app.open: application
 app.close: application
 app.switch: application
+browser.open: url
 browser.search: query
 keyboard.press: key, count(int)
 keyboard.type: text
@@ -46,7 +47,14 @@ RULES:
   shell commands, scripts and unsupported shortcuts.
 - Clarify unresolved references or missing parameters.
 - Distinguish opening, closing and switching apps.
-- Search only when explicitly requested.
+- Use app.open for supported installed applications.
+- Use browser.open for websites and explicit URLs.
+  Resolve well-known website names to official HTTPS URLs.
+  Preserve explicitly provided valid HTTP/HTTPS URLs.
+  Clarify unknown or ambiguous website names.
+- Use browser.search only for explicitly requested searches.
+  Preserve the intended search query without command prefixes.
+- Never confuse opening a website with searching for it.
 - Convert spoken counts and percentages to integers.
 - Keypress count defaults to 1. Normalize arrow keys
   to up/down/left/right and space bar to space.
@@ -73,6 +81,14 @@ EXAMPLES:
 Input: Calculator kholo.
 Output:
 {"status":"success","commands":[{"action":"app.open","parameters":{"application":"calculator"}}],"message":null}
+
+Input: YouTube kholo.
+Output:
+{"status":"success","commands":[{"action":"browser.open","parameters":{"url":"https://www.youtube.com"}}],"message":null}
+
+Input: Google par Java tutorials search karo.
+Output:
+{"status":"success","commands":[{"action":"browser.search","parameters":{"query":"Java tutorials"}}],"message":null}
 
 Input: Volume 25 percent badha do.
 Output:
